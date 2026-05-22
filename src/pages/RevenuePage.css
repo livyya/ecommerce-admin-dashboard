@@ -1,0 +1,226 @@
+.revenue-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.export-btn {
+  font-size: 0.85rem;
+}
+
+.export-notification {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid var(--success);
+  color: var(--success);
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 營收統計指標 */
+.revenue-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.rev-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+}
+
+.rev-stat-card .icon-col {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+}
+
+.rev-stat-card .text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rev-stat-card .label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.rev-stat-card .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* 主排版 */
+.revenue-main-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .revenue-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 月度營收直條圖 */
+.chart-card-large {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chart-card-large .chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-card-large h3 {
+  font-size: 1.05rem;
+  color: #fff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-icon-title {
+  color: var(--info);
+}
+
+.chart-unit {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.revenue-bar-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* 熱銷排行商品 */
+.hot-products-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hot-products-card h3 {
+  font-size: 1.05rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.products-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hot-product-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.hot-product-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.product-rank-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rank-1 { background: linear-gradient(135deg, #f59e0b, #d97706); } /* 金 */
+.rank-2 { background: linear-gradient(135deg, #94a3b8, #64748b); } /* 銀 */
+.rank-3 { background: linear-gradient(135deg, #b45309, #78350f); } /* 銅 */
+.rank-4, .rank-5 { background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
+
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.product-title-txt {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.product-category-txt {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.product-sales-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 36px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.775rem;
+}
+
+.sales-qty {
+  color: var(--text-secondary);
+}
+
+.sales-rev {
+  color: var(--info);
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+}
+
+.progress-bar-bg-mini {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill-mini {
+  height: 100%;
+  border-radius: 999px;
+}

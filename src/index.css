@@ -1,0 +1,234 @@
+/* 
+  星域電商後台管理系統 設計系統 (Nebula Design System)
+  採用現代化深色科技感、毛玻璃與細微光暈效果。
+*/
+
+:root {
+  /* 字型設定 */
+  --font-sans: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* 色彩系統 (深色科技主題) */
+  --bg-main: #090d16;             /* 深邃背景色 */
+  --bg-sidebar: rgba(13, 20, 35, 0.75); /* 側邊欄半透明毛玻璃 */
+  --bg-navbar: rgba(13, 20, 35, 0.65);  /* 頂部欄半透明毛玻璃 */
+  --bg-card: rgba(22, 30, 49, 0.45);    /* 卡片預設背景 */
+  --bg-card-hover: rgba(26, 37, 62, 0.6);/* 卡片懸停背景 */
+  --bg-input: rgba(15, 23, 42, 0.6);    /* 輸入框背景 */
+
+  /* 霓虹邊框與光暈 */
+  --border-color: rgba(255, 255, 255, 0.06);
+  --border-color-hover: rgba(99, 102, 241, 0.35);
+  --glow-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+  --glow-shadow-intense: 0 0 25px rgba(99, 102, 241, 0.35);
+
+  /* 文字色彩 */
+  --text-primary: #f1f5f9;       /* 主要文字 */
+  --text-secondary: #94a3b8;     /* 次要文字 */
+  --text-muted: #64748b;         /* 提示文字 */
+  
+  /* 功能色彩 */
+  --primary: #6366f1;            /* 靛藍 (科技感主色) */
+  --primary-rgb: 99, 102, 241;
+  --success: #10b981;            /* 翡翠綠 (正常/完成) */
+  --success-rgb: 16, 185, 129;
+  --warning: #f59e0b;            /* 琥珀色 (待出貨/待付款) */
+  --warning-rgb: 245, 158, 11;
+  --danger: #f43f5e;             /* 玫瑰紅 (取消/警示) */
+  --danger-rgb: 244, 63, 94;
+  --info: #06b6d4;               /* 青藍 (出貨中) */
+  --info-rgb: 6, 182, 212;
+
+  /* 毛玻璃模糊度 */
+  --glass-backdrop: blur(20px) saturate(180%);
+
+  /* 動態轉場 */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 陰影 */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* 全域重置與基礎樣式 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.06) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 捲軸美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* 常用 Utility 類別 */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
+}
+
+.glass-panel:hover {
+  border-color: var(--border-color-hover);
+  background: var(--bg-card-hover);
+  box-shadow: var(--glow-shadow);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+.glow-btn {
+  background: linear-gradient(135deg, var(--primary), var(--info));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.glow-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+}
+
+.glow-btn:active {
+  transform: translateY(1px);
+}
+
+/* 狀態標籤樣式 */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.775rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.status-badge.pending {
+  background-color: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.25);
+  color: var(--warning);
+}
+
+.status-badge.shipping {
+  background-color: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.25);
+  color: var(--info);
+}
+
+.status-badge.completed {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.25);
+  color: var(--success);
+}
+
+.status-badge.cancelled {
+  background-color: rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.25);
+  color: var(--danger);
+}
+
+/* 動畫定義 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.15); }
+  50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.35); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 表格樣式 Utility */
+.custom-table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.custom-table th {
+  padding: 14px 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(15, 23, 42, 0.2);
+}
+
+.custom-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.custom-table tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* 響應式佈局主容器 */
+#root {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
