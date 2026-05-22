@@ -96,8 +96,6 @@ function App() {
         activeTab={activeTab} 
         setActiveTab={setActiveTab} 
         collapsed={sidebarCollapsed}
-        setCollapsed={setCollapsed} /* 注意：這裏要用 setSidebarCollapsed */
-        /* Wait, Sidebar expects setCollapsed, but we defined it as setCollapsed={setSidebarCollapsed} */
         setCollapsed={setSidebarCollapsed}
       />
 
