@@ -283,3 +283,49 @@
   border-color: var(--primary);
   box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
 }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .dashboard-page {
+    gap: 16px;
+  }
+  
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .dashboard-main-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .chart-card, .activity-card, .latest-orders-section {
+    padding: 16px;
+  }
+  
+  .activity-card {
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .time-badge {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+}

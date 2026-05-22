@@ -232,3 +232,39 @@ a {
   min-height: 100vh;
   position: relative;
 }
+
+/* Mobile responsive table */
+@media (max-width: 768px) {
+  .custom-table-container {
+    margin: 0 -12px;
+    padding: 0 12px;
+  }
+  
+  .custom-table {
+    font-size: 0.8rem;
+    min-width: 600px;
+  }
+  
+  .custom-table th,
+  .custom-table td {
+    padding: 10px 12px;
+  }
+  
+  .status-badge {
+    padding: 3px 8px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Global mobile utility classes */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}

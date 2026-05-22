@@ -228,3 +228,74 @@
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .shipments-page {
+    gap: 16px;
+  }
+  
+  .shipment-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .ship-stat-card {
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .stat-value {
+    font-size: 1.25rem;
+  }
+  
+  .shipments-main-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .carrier-chart-card, .shipments-list-card {
+    padding: 16px;
+  }
+  
+  .shipments-list-card .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .filter-select-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .filter-select {
+    flex: 1;
+  }
+  
+  .shipment-action-btns {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .action-btn-mini {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .shipment-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ship-stat-card {
+    padding: 14px;
+    flex-direction: row;
+    align-items: center;
+  }
+}

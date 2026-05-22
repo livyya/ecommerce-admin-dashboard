@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
 import DashboardPage from "./pages/DashboardPage";
@@ -11,9 +11,33 @@ import "./App.css";
 function App() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [orders, setOrders] = useState(mockOrdersData);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedOrder, setSelectedOrder] = useState(null);
+
+  // Detect mobile screen
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+      if (window.innerWidth > 768) {
+        setSidebarOpen(false);
+      }
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Close sidebar when navigating on mobile
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    if (isMobile) {
+      setSidebarOpen(false);
+    }
+  };
 
   // 全域狀態管理：更新出貨資訊與狀態
   const handleUpdateShipment = (orderId, nextStatus, carrier, trackingNumber) => {
@@ -91,19 +115,31 @@ function App() {
 
   return (
     <>
+      {/* Mobile overlay */}
+      {isMobile && sidebarOpen && (
+        <div 
+          className="mobile-overlay" 
+          onClick={() => setSidebarOpen(false)} 
+        />
+      )}
+
       {/* 側邊欄 */}
       <Sidebar 
         activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
+        setActiveTab={handleTabChange} 
         collapsed={sidebarCollapsed}
         setCollapsed={setSidebarCollapsed}
+        isMobile={isMobile}
+        isOpen={sidebarOpen}
       />
 
       {/* 右側主要內容框架 */}
-      <div className={`app-content ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
+      <div className={`app-content ${sidebarCollapsed ? "sidebar-collapsed" : ""} ${isMobile ? "mobile" : ""}`}>
         <Navbar 
           onSearch={handleGlobalSearch} 
-          searchVal={searchQuery} 
+          searchVal={searchQuery}
+          isMobile={isMobile}
+          onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
         />
         <main className="main-container">
           {renderActivePage()}
