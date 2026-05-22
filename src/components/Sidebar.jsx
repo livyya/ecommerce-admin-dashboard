@@ -7,11 +7,12 @@ import {
   ChevronLeft, 
   ChevronRight,
   Sparkles,
-  Settings
+  Settings,
+  X
 } from "lucide-react";
 import "./Sidebar.css";
 
-const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed }) => {
+const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, isMobile, isOpen }) => {
   const menuItems = [
     { id: "dashboard", name: "數據總覽", icon: LayoutDashboard },
     { id: "orders", name: "訂單管理", icon: ShoppingBag },
@@ -19,15 +20,32 @@ const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed }) => {
     { id: "revenue", name: "營收統計", icon: TrendingUp },
   ];
 
+  const sidebarClasses = [
+    "sidebar",
+    "glass-panel",
+    collapsed && !isMobile ? "collapsed" : "",
+    isMobile ? "mobile" : "",
+    isMobile && isOpen ? "open" : ""
+  ].filter(Boolean).join(" ");
+
   return (
-    <aside className={`sidebar glass-panel ${collapsed ? "collapsed" : ""}`}>
+    <aside className={sidebarClasses}>
       {/* 品牌商標 */}
       <div className="sidebar-brand">
         <div className="brand-logo">
           <Sparkles className="logo-icon glow-text" size={24} />
         </div>
-        {!collapsed && (
+        {(!collapsed || isMobile) && (
           <span className="brand-name glow-text">NEBULA <span className="brand-sub">星域電商</span></span>
+        )}
+        {isMobile && (
+          <button 
+            className="mobile-close-btn" 
+            onClick={() => setCollapsed(true)}
+            title="關閉選單"
+          >
+            <X size={20} />
+          </button>
         )}
       </div>
 
@@ -44,8 +62,8 @@ const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed }) => {
               title={item.name}
             >
               <Icon className="menu-icon" size={20} />
-              {!collapsed && <span className="menu-text">{item.name}</span>}
-              {isActive && !collapsed && <div className="active-indicator" />}
+              {(!collapsed || isMobile) && <span className="menu-text">{item.name}</span>}
+              {isActive && (!collapsed || isMobile) && <div className="active-indicator" />}
             </button>
           );
         })}
@@ -53,19 +71,21 @@ const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed }) => {
 
       {/* 底部設定與折疊按鈕 */}
       <div className="sidebar-footer">
-        {!collapsed && (
+        {(!collapsed || isMobile) && (
           <button className="menu-item footer-settings" title="系統設定">
             <Settings className="menu-icon" size={20} />
             <span className="menu-text">系統設定</span>
           </button>
         )}
-        <button 
-          className="collapse-btn" 
-          onClick={() => setCollapsed(!collapsed)}
-          title={collapsed ? "展開選單" : "收摺選單"}
-        >
-          {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
-        </button>
+        {!isMobile && (
+          <button 
+            className="collapse-btn" 
+            onClick={() => setCollapsed(!collapsed)}
+            title={collapsed ? "展開選單" : "收摺選單"}
+          >
+            {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+          </button>
+        )}
       </div>
     </aside>
   );

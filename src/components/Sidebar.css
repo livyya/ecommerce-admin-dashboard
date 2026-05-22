@@ -166,9 +166,58 @@
 /* 響應式微調 */
 @media (max-width: 768px) {
   .sidebar {
-    width: 80px;
+    position: fixed;
+    left: -280px;
+    width: 260px;
+    height: 100vh;
+    margin: 0;
+    border-radius: 0;
+    z-index: 100;
+    transition: left var(--transition-normal);
   }
+  
+  .sidebar.mobile.open {
+    left: 0;
+  }
+  
+  .sidebar.collapsed {
+    width: 260px;
+    left: -280px;
+  }
+  
+  .sidebar.mobile.open.collapsed {
+    left: 0;
+    width: 260px;
+  }
+  
   .menu-text, .brand-name, .active-indicator, .footer-settings .menu-text {
+    display: flex;
+  }
+
+  .mobile-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-left: auto;
+    transition: all var(--transition-fast);
+  }
+  
+  .mobile-close-btn:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-close-btn {
     display: none;
   }
 }

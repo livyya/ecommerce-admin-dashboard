@@ -224,3 +224,59 @@
   height: 100%;
   border-radius: 999px;
 }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .revenue-page {
+    gap: 16px;
+  }
+  
+  .revenue-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .rev-stat-card {
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .rev-stat-card .icon-col {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .rev-stat-card .value {
+    font-size: 1.25rem;
+  }
+  
+  .revenue-main-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .chart-card-large, .hot-products-card {
+    padding: 16px;
+  }
+  
+  .chart-card-large .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .revenue-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .rev-stat-card {
+    padding: 14px;
+  }
+  
+  .export-btn {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}

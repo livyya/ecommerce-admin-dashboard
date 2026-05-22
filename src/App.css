@@ -9,7 +9,8 @@
   width: calc(100% - 292px);
 }
 
-.sidebar-collapsed + .app-content {
+.sidebar-collapsed + .app-content,
+.app-content.sidebar-collapsed {
   margin-left: 112px; /* 80px sidebar + 16px margin + 16px spacing */
   width: calc(100% - 112px);
 }
@@ -20,18 +21,34 @@
   flex-direction: column;
 }
 
+/* Mobile overlay */
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
 /* 響應式調整 */
 @media (max-width: 768px) {
-  .app-content, .sidebar-collapsed + .app-content {
-    margin-left: 112px;
-    width: calc(100% - 112px);
+  .app-content, 
+  .app-content.sidebar-collapsed {
+    margin-left: 0;
+    width: 100%;
+    padding: 12px;
   }
 }
 
 @media (max-width: 640px) {
-  .app-content, .sidebar-collapsed + .app-content {
+  .app-content, 
+  .app-content.sidebar-collapsed {
     margin-left: 0;
     width: 100%;
-    padding: 16px;
+    padding: 12px;
   }
 }

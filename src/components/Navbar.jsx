@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { Search, Bell, Shield, LogOut } from "lucide-react";
+import { Search, Bell, Shield, LogOut, Menu } from "lucide-react";
 import { mockActivityLogs } from "../utils/mockData";
 import "./Navbar.css";
 
-const Navbar = ({ onSearch, searchVal }) => {
+const Navbar = ({ onSearch, searchVal, isMobile, onMenuToggle }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState(mockActivityLogs);
 
@@ -12,13 +12,24 @@ const Navbar = ({ onSearch, searchVal }) => {
   };
 
   return (
-    <header className="navbar glass-panel">
+    <header className={`navbar glass-panel ${isMobile ? "mobile" : ""}`}>
+      {/* Mobile menu button */}
+      {isMobile && (
+        <button 
+          className="mobile-menu-btn" 
+          onClick={onMenuToggle}
+          title="開啟選單"
+        >
+          <Menu size={22} />
+        </button>
+      )}
+
       {/* 搜尋欄區塊 */}
       <div className="navbar-search">
         <Search className="search-icon" size={18} />
         <input
           type="text"
-          placeholder="搜尋訂單、顧客姓名、手機或付款方式..."
+          placeholder={isMobile ? "搜尋..." : "搜尋訂單、顧客姓名、手機或付款方式..."}
           value={searchVal}
           onChange={(e) => onSearch(e.target.value)}
         />

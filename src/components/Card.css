@@ -133,3 +133,49 @@
   display: flex;
   align-items: center;
 }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 16px;
+    min-height: 120px;
+  }
+  
+  .card-top {
+    margin-bottom: 12px;
+  }
+  
+  .card-value {
+    font-size: 1.4rem;
+  }
+  
+  .card-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  
+  .card-trend {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 14px;
+    min-height: 110px;
+  }
+  
+  .card-value {
+    font-size: 1.2rem;
+  }
+  
+  .card-title {
+    font-size: 0.8rem;
+  }
+  
+  .card-icon-wrapper {
+    width: 32px;
+    height: 32px;
+  }
+}
